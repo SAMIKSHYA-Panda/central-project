@@ -9,12 +9,10 @@ public class SubscribedMember {
     private String subscriptionId;
 	private String fullName;
 	private Date dob;
-	private int age;
 	private String gender;
 	private String relationWithProposer;
-	private String aadharNo;
 	//LAzyLoaded....
-	private Subscription subscription; // mapped as many-to-one
+	private Subscription subscription; //  mny-to-one
 	private Recipient recipient;
 	
 
@@ -69,14 +67,6 @@ public class SubscribedMember {
 		this.dob = dob;
 	}
 
-	public int getAge() {
-		return age;
-	}
-
-	public void setAge(int age) {
-		this.age = age;
-	}
-
 	public String getGender() {
 		return gender;
 	}
@@ -91,14 +81,6 @@ public class SubscribedMember {
 
 	public void setRelationWithProposer(String relationWithProposer) {
 		this.relationWithProposer = relationWithProposer;
-	}
-
-	public String getAadharNo() {
-		return aadharNo;
-	}
-
-	public void setAadharNo(String aadharNo) {
-		this.aadharNo = aadharNo;
 	}
 
 	public Subscription getSubscription() {

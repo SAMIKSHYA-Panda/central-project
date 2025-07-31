@@ -51,6 +51,14 @@
         .margin-left {
             margin-left: 10px;
         }
+        .error-message {
+            color: red;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+        .input-error {
+            border: 1px solid red !important;
+        }
 
         /* Cancel Popup */
         .popup-overlay {
@@ -97,6 +105,7 @@
     <script>
         function showCancelPopup() {
             document.getElementById('popupOverlay').style.display = 'block';
+            return false;
         }
 
         function hideCancelPopup() {
@@ -114,23 +123,39 @@
             <h:outputText value="#{subscriptionController.selectedPlan.planName}" />
         </h2>
         
-        <h:messages styleClass="message-error" globalOnly="true"/>
+        <!-- Global error messages -->
+        <h:messages globalOnly="true" styleClass="message-error"/>
         
         <h3>Select Coverage Option</h3>
-        <h:selectOneMenu value="#{subscriptionController.selectedCoverageId}" required="true" style="width:100%">
-            <f:selectItem itemLabel="-- Select Coverage --" itemValue="" />
-            <f:selectItems value="#{subscriptionController.coverageOptions}" 
-                         var="coverage"
-                         itemValue="#{coverage.coverageId}"
-                         itemLabel="#{coverage.coverageId} - ₹#{coverage.premiumAmount} (Coverage: ₹#{coverage.coverageAmount})" />
-        </h:selectOneMenu>
+        <h:panelGroup>
+            <h:selectOneMenu id="coverageOption" 
+                           value="#{subscriptionController.selectedCoverageId}" 
+                           required="true" 
+                           requiredMessage="Please select a coverage option"
+                           styleClass="#{facesContext.validationFailed && facesContext.messageList.stream().anyMatch(m -> m.severity == javax.faces.application.FacesMessage.SEVERITY_ERROR && m.clientId.endsWith('coverageOption')) ? 'input-error' : ''}"
+                           style="width:100%">
+                <f:selectItem itemLabel="-- Select Coverage --" itemValue="" />
+                <f:selectItems value="#{subscriptionController.coverageOptions}" 
+                             var="coverage"
+                             itemValue="#{coverage.coverageId}"
+                             itemLabel="#{coverage.coverageId} - ₹#{coverage.premiumAmount} (Coverage: ₹#{coverage.coverageAmount})" />
+            </h:selectOneMenu>
+            <h:message for="coverageOption" styleClass="error-message"/>
+        </h:panelGroup>
 
         <h3>Primary Subscriber Details</h3>
         <h:panelGrid columns="2" cellpadding="5">
             <h:outputLabel for="proposerHid" value="Your HID:" />
             <h:panelGroup>
-                <h:inputText id="proposerHid" value="#{subscriptionController.recipient.hId}" required="true" />
-                <h:commandButton value="Fetch Details" action="#{subscriptionController.fetchRecipientDetails}" styleClass="button-blue margin-left" />
+                <h:inputText id="proposerHid" 
+                           value="#{subscriptionController.recipient.hId}" 
+                           required="true"
+                           requiredMessage="HID is required"
+                           styleClass="#{facesContext.validationFailed && facesContext.messageList.stream().anyMatch(m -> m.severity == javax.faces.application.FacesMessage.SEVERITY_ERROR && m.clientId.endsWith('proposerHid')) ? 'input-error' : ''}"/>
+                <h:commandButton value="Fetch Details" 
+                               action="#{subscriptionController.fetchRecipientDetails}" 
+                               styleClass="button-blue margin-left" />
+                <h:message for="proposerHid" styleClass="error-message"/>
             </h:panelGroup>
             
             <h:outputLabel value="Name:" />
@@ -157,18 +182,28 @@
                     <h:panelGrid columns="2" cellpadding="5">
                         <h:outputLabel value="Member HID:" />
                         <h:panelGroup>
-                            <h:inputText value="#{member.hId}" required="true" />
+                            <h:inputText value="#{member.hId}" 
+                                       required="true"
+                                       requiredMessage="Member HID is required"
+                                       styleClass="#{facesContext.validationFailed && facesContext.messageList.stream().anyMatch(m -> m.severity == javax.faces.application.FacesMessage.SEVERITY_ERROR && m.summary == 'Member HID is required') ? 'input-error' : ''}"/>
                             <h:commandButton value="Fetch" 
-                                             action="#{subscriptionController.fetchFamilyMemberDetails(member)}" 
-                                             styleClass="button-blue margin-left" />
+                                           action="#{subscriptionController.fetchFamilyMemberDetails(member)}" 
+                                           styleClass="button-blue margin-left" />
+                            <h:message for="memberHid" styleClass="error-message"/>
                         </h:panelGroup>
 
                         <h:outputLabel value="Relationship:" />
-                        <h:selectOneMenu value="#{member.relationWithProposer}">
-                            <f:selectItem itemValue="Spouse" itemLabel="Spouse" />
-                            <f:selectItem itemValue="Child" itemLabel="Child" />
-                            <f:selectItem itemValue="Parent" itemLabel="Parent" />
-                        </h:selectOneMenu>
+                        <h:panelGroup>
+                            <h:selectOneMenu value="#{member.relationWithProposer}"
+                                           required="true"
+                                           requiredMessage="Relationship is required"
+                                           styleClass="#{facesContext.validationFailed && facesContext.messageList.stream().anyMatch(m -> m.severity == javax.faces.application.FacesMessage.SEVERITY_ERROR && m.summary == 'Relationship is required') ? 'input-error' : ''}">
+                                <f:selectItem itemValue="Spouse" itemLabel="Spouse" />
+                                <f:selectItem itemValue="Child" itemLabel="Child" />
+                                <f:selectItem itemValue="Parent" itemLabel="Parent" />
+                            </h:selectOneMenu>
+                            <h:message for="relation" styleClass="error-message"/>
+                        </h:panelGroup>
 
                         <h:outputLabel value="Full Name:" />
                         <h:outputText value="#{member.fullName}" />
@@ -192,7 +227,10 @@
                            action="#{subscriptionController.saveFamilySubscription}" 
                            styleClass="button-blue" />
             <h:commandButton value="Cancel" 
-                           onclick="showCancelPopup(); return false;"
+                           onclick="return showCancelPopup();"
+                           styleClass="button-blue" />
+            <h:commandButton value="Reset"
+                           type="reset"
                            styleClass="button-blue" />
         </div>
     </h:form>

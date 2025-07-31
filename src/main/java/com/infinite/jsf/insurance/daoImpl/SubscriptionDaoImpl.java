@@ -14,11 +14,20 @@ import com.infinite.jsf.insurance.model.Recipient;
 import com.infinite.jsf.insurance.model.Subscription;
 import com.infinite.jsf.util.SessionHelper;
 import com.infinite.jsf.util.SubscriptionIdGenerator;
- 
+/**
+ * Implementation of SubscriptionDao interface.
+ * Provides data access operations for Subscription entities using Hibernate.
+ */
 public class SubscriptionDaoImpl implements SubscriptionDao {
  
   
-   
+	/**
+     * Adds a new subscription to the database.
+     * Also ensures that Recipient and CoverageOption are persisted references.
+     *
+     * @param subscription The subscription object to be saved.
+     * @return A success or error message.
+     */
     @Override
     public String addSubscription(Subscription subscription) {
         Transaction tx = null;
@@ -62,7 +71,12 @@ public class SubscriptionDaoImpl implements SubscriptionDao {
         }
     }
 
-
+    /**
+     * Updates an existing subscription's status or details.
+     *
+     * @param subscription The updated subscription object.
+     * @return A success or error message.
+     */
  
     @Override
     public String updateSubscription(Subscription subscription) {
@@ -88,7 +102,11 @@ public class SubscriptionDaoImpl implements SubscriptionDao {
             if (session != null) session.close();
         }
     }
-
+    /**
+     * Deletes a subscription by its subscription ID.
+     *
+     * @param subscriptionId The ID of the subscription to delete.
+     */
  
     @Override
     public void deleteSubscription(String subscriptionId) {
@@ -107,7 +125,12 @@ public class SubscriptionDaoImpl implements SubscriptionDao {
             e.printStackTrace();
         }
     }
- 
+    /**
+     * Retrieves a subscription by its ID.
+     *
+     * @param subscriptionId The subscription ID to look up.
+     * @return The matching Subscription object or null.
+     */
     @Override
     public Subscription getSubscriptionById(String subscriptionId) {
         try {
@@ -120,7 +143,12 @@ public class SubscriptionDaoImpl implements SubscriptionDao {
             return null;
         }
     }
- 
+    /**
+     * Retrieves all subscriptions associated with a particular recipient.
+     *
+     * @param recipientId The H-ID of the recipient.
+     * @return A list of Subscription objects.
+     */
     @Override
     public List<Subscription> getSubscriptionsByRecipientId(String recipientId) {
         try {
@@ -135,7 +163,11 @@ public class SubscriptionDaoImpl implements SubscriptionDao {
             return null;
         }
     }
- 
+    /**
+     * Retrieves all subscriptions, including recipient and coverage details.
+     *
+     * @return A list of all Subscription objects.
+     */
     @Override
     public List<Subscription> getAllSubscriptions() {
         Session session = null;
@@ -161,7 +193,11 @@ public class SubscriptionDaoImpl implements SubscriptionDao {
     }
 
 
-
+    /**
+     * Generates the next subscription ID using a custom ID generator.
+     *
+     * @return A new unique subscription ID.
+     */
 	@Override
 	public String generateNextSubscriptionId() {
 		 Session session = null;
@@ -176,7 +212,13 @@ public class SubscriptionDaoImpl implements SubscriptionDao {
 
 }
 
-
+	  /**
+     * Retrieves all subscriptions sorted by a specific field in ascending or descending order.
+     *
+     * @param sortBy The field to sort by (e.g., "subscriptionId").
+     * @param ascending Whether the sort should be in ascending order.
+     * @return A sorted list of Subscription objects.
+     */
 
 	@Override
 	public List<Subscription> getAllSubscriptionsSorted(String sortBy, boolean ascending) {
@@ -201,7 +243,13 @@ public class SubscriptionDaoImpl implements SubscriptionDao {
 		    }
 		}
 
-
+	 /**
+     * Searches for subscriptions by recipient H-ID and optionally by DOB.
+     *
+     * @param hid The recipient's health ID.
+     * @param dob The recipient's date of birth (optional).
+     * @return A list of matching Subscription objects.
+     */
 
 	@Override
 	public List<Subscription> searchByRecipientAndDob(String hid, Date dob) {
@@ -223,4 +271,5 @@ public class SubscriptionDaoImpl implements SubscriptionDao {
 		    return list;
 		}
 
+	
 }

@@ -29,27 +29,57 @@
             padding: 20px 30px;
             border-radius: 8px;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            width: 500px;
+        }
+
+        .global-msg {
+            display: block;
+            width: 100%;
+            text-align: center;
+            margin-bottom: 20px;
+            color: red;
+            font-size: 13px;
         }
 
         .form-group {
-            margin-bottom: 15px;
+            margin-bottom: 20px;
         }
 
         label {
-            display: inline-block;
-            width: 180px;
+            display: block;
             font-weight: bold;
+            margin-bottom: 5px;
         }
 
         input[type="text"] {
             padding: 8px;
-            width: 220px;
+            width: 100%;
             border: 1px solid #ccc;
             border-radius: 4px;
         }
 
+        .error-msg {
+            color: red;
+            font-size: 13px;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .or-divider {
+            text-align: center;
+            margin: 20px 0;
+            font-weight: bold;
+            color: #888;
+        }
+
+        .button-row {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
         .btn {
-            margin-top: 10px;
             background-color: #2563eb;
             color: white;
             padding: 8px 16px;
@@ -95,55 +125,77 @@
 
     <div class="form-container">
         <h:form styleClass="form-box">
+
+            <h:messages globalOnly="true" styleClass="global-msg" />
+
+            <!-- Option 1: Search by Subscription ID -->
             <div class="form-group">
-                <label>Subscription ID:</label>
-                <h:inputText value="#{subscribedMemberController.subscriptionId}" />
+                <label for="subscriptionId">Subscription ID:</label>
+                <h:inputText id="subscriptionId"
+                             value="#{subscribedMemberController.subscriptionId}" />
+                <h:message for="subscriptionId" styleClass="error-msg" />
             </div>
+
+            <div class="or-divider">OR</div>
+
+            <!-- Option 2: Search by HID and DOB -->
             <div class="form-group">
-                <label>Recipient H-ID:</label>
-                <h:inputText value="#{subscribedMemberController.hId}" />
+                <label for="hId">Recipient HID:</label>
+                <h:inputText id="hId"
+                             value="#{subscribedMemberController.hId}" />
+                <h:message for="hId" styleClass="error-msg" />
             </div>
+
             <div class="form-group">
-                <label>Date of Birth (yyyy-MM-dd):</label>
-                <h:inputText value="#{subscribedMemberController.dobString}" />
+                <label for="dobString">Date of Birth (yyyy-MM-dd):</label>
+                <h:inputText id="dobString"
+                             value="#{subscribedMemberController.dobString}" />
+                <h:message for="dobString" styleClass="error-msg" />
             </div>
-            <h:commandButton value="Search" action="#{subscribedMemberController.searchSubscribedMembers}" styleClass="btn" />
+
+            <div class="button-row">
+                <h:commandButton value="Search"
+                                 action="#{subscribedMemberController.searchSubscribedMembers}"
+                                 styleClass="btn" />
+                <h:commandButton value="Reset"
+                                 type="reset"
+                                 styleClass="btn" />
+            </div>
+
         </h:form>
     </div>
 
     <h:panelGroup rendered="#{not empty subscribedMemberController.searchResults}">
         <h2>Search Results</h2>
-        <h:dataTable value="#{subscribedMemberController.searchResults}" var="member" border="1">
+        <h:dataTable value="#{subscribedMemberController.searchResults}"
+                     var="member"
+                     border="1">
 
             <h:column>
-                <f:facet name="header"><h:outputText value="Member ID" /></f:facet>
-                <h:outputText value="#{member.memberId}" />
+                <f:facet name="header"><h:outputText value="Member ID"/></f:facet>
+                <h:outputText value="#{member.memberId}"/>
             </h:column>
 
             <h:column>
-                <f:facet name="header"><h:outputText value="Full Name" /></f:facet>
-                <h:outputText value="#{member.fullName}" />
+                <f:facet name="header"><h:outputText value="Full Name"/></f:facet>
+                <h:outputText value="#{member.fullName}"/>
             </h:column>
 
             <h:column>
-                <f:facet name="header"><h:outputText value="DOB" /></f:facet>
-                <h:outputText value="#{member.dob}" />
+                <f:facet name="header"><h:outputText value="DOB"/></f:facet>
+                <h:outputText value="#{member.dob}"/>
             </h:column>
 
             <h:column>
-                <f:facet name="header"><h:outputText value="Gender" /></f:facet>
-                <h:outputText value="#{member.gender}" />
+                <f:facet name="header"><h:outputText value="Gender"/></f:facet>
+                <h:outputText value="#{member.gender}"/>
             </h:column>
 
             <h:column>
-                <f:facet name="header"><h:outputText value="Relation" /></f:facet>
-                <h:outputText value="#{member.relationWithProposer}" />
+                <f:facet name="header"><h:outputText value="Relation"/></f:facet>
+                <h:outputText value="#{member.relationWithProposer}"/>
             </h:column>
 
-            <h:column>
-                <f:facet name="header"><h:outputText value="Aadhar No" /></f:facet>
-                <h:outputText value="#{member.aadharNo}" />
-            </h:column>
 
         </h:dataTable>
     </h:panelGroup>

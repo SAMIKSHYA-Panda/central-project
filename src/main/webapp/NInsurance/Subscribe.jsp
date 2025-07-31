@@ -54,7 +54,7 @@
             margin-top: 30px;
             display: flex;
             justify-content: center;
-            gap: 15px;    /* space between buttons */
+            gap: 15px;
         }
 
         .message-error {
@@ -62,14 +62,12 @@
             text-align: center;
         }
 
-        /* Align fetch button */
         .fetch-row {
             display: flex;
             align-items: center;
             gap: 10px;
         }
 
-        /* Confirmation Popup */
         .popup-overlay {
             display: none;
             position: fixed;
@@ -109,11 +107,22 @@
         .popup-buttons button:hover {
             background-color: #0056b3;
         }
+        
+        .error-message {
+            color: red;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+        
+        .input-error {
+            border: 1px solid red !important;
+        }
     </style>
 
     <script>
         function showCancelPopup() {
             document.getElementById('popupOverlay').style.display = 'block';
+            return false;
         }
 
         function hideCancelPopup() {
@@ -121,92 +130,97 @@
         }
 
         function confirmCancel() {
-            window.location.href = 'ExploreInsurance2.jsf'; // adjust route as needed
+            window.location.href = 'ExploreInsurance2.jsf';
         }
     </script>
 </head>
 <body>
     <f:view>
         <h:form styleClass="form-container">
-
             <h2>Subscribe to Plan:
                 <h:outputText value="#{subscriptionController.selectedPlan.planName}" />
             </h2>
             <hr />
 
-            <!-- Display JSF messages -->
-            <h:messages styleClass="message-error" />
+            <!-- Global error messages from controller -->
+            <h:messages globalOnly="true" styleClass="message-error" />
 
-            <!-- ========== Coverage Option Dropdown ========== -->
+            <!-- Coverage Options Section -->
             <h3>Coverage Options:</h3>
             <h:panelGrid columns="2" columnClasses="label,field" cellpadding="6">
                 <h:outputLabel for="coverageOption" value="Select Coverage Option:" />
-                <h:selectOneMenu id="coverageOption"
-                                 value="#{subscriptionController.selectedCoverageId}"
-                                 required="true">
-                    <f:selectItem itemLabel="-- Select Coverage --" itemValue="" />
-                    <f:selectItems value="#{subscriptionController.coverageOptions}"
-                                   var="cov"
-                                   itemValue="#{cov.coverageId}"
-                                   itemLabel="#{cov.coverageId} - ₹#{cov.premiumAmount} / ₹#{cov.coverageAmount}" />
-                </h:selectOneMenu>
+                <h:panelGroup>
+                    <h:selectOneMenu id="coverageOption"
+                                   value="#{subscriptionController.selectedCoverageId}"
+                                   required="true"
+                                   requiredMessage="Please select a coverage option"
+                                   styleClass="#{facesContext.validationFailed && facesContext.messageList.stream().anyMatch(m -> m.severity == javax.faces.application.FacesMessage.SEVERITY_ERROR && m.clientId.endsWith('coverageOption')) ? 'input-error' : ''}">
+                        <f:selectItem itemLabel="-- Select Coverage --" itemValue="" />
+                        <f:selectItems value="#{subscriptionController.coverageOptions}"
+                                     var="cov"
+                                     itemValue="#{cov.coverageId}"
+                                     itemLabel="#{cov.coverageId} - ₹#{cov.premiumAmount} / ₹#{cov.coverageAmount}" />
+                    </h:selectOneMenu>
+                    <h:message for="coverageOption" styleClass="error-message" />
+                </h:panelGroup>
             </h:panelGrid>
 
             <br/>
 
-            <!-- ========== Recipient Details Section ========== -->
+            <!-- Recipient Details Section -->
             <h3>Recipient Details:</h3>
             <h:panelGrid columns="2" cellpadding="5">
-                <!-- Recipient ID + Fetch Button -->
-                <h:outputLabel value="Recipient ID (HID):" />
-                <h:panelGroup layout="block">
+                <h:outputLabel for="recipientId" value="Recipient ID (HID):" />
+                <h:panelGroup>
                     <div class="fetch-row">
-                        <h:inputText value="#{subscriptionController.recipient.hId}" required="true" />
+                        <h:inputText id="recipientId" 
+                                   value="#{subscriptionController.recipient.hId}" 
+                                   required="true"
+                                   requiredMessage="Recipient ID is required"
+                                   styleClass="#{facesContext.validationFailed && facesContext.messageList.stream().anyMatch(m -> m.severity == javax.faces.application.FacesMessage.SEVERITY_ERROR && m.clientId.endsWith('recipientId')) ? 'input-error' : ''}"/>
                         <h:commandButton value="Fetch"
-                                         action="#{subscriptionController.fetchRecipientDetails}"
-                                         styleClass="button-blue" />
+                                       action="#{subscriptionController.fetchRecipientDetails}"
+                                       styleClass="button-blue" />
                     </div>
+                    <h:message for="recipientId" styleClass="error-message" />
                 </h:panelGroup>
 
-                <!-- Auto-Filled Fields -->
                 <h:outputLabel value="First Name:" />
-                <h:inputText value="#{subscriptionController.recipient.firstName}"
-                             disabled="true" />
+                <h:inputText value="#{subscriptionController.recipient.firstName}" disabled="true" />
 
                 <h:outputLabel value="Last Name:" />
-                <h:inputText value="#{subscriptionController.recipient.lastName}"
-                             disabled="true" />
+                <h:inputText value="#{subscriptionController.recipient.lastName}" disabled="true" />
 
                 <h:outputLabel value="Gender:" />
-                <h:inputText value="#{subscriptionController.recipient.gender}"
-                             disabled="true" />
+                <h:inputText value="#{subscriptionController.recipient.gender}" disabled="true" />
 
                 <h:outputLabel value="Date of Birth:" />
-                <h:inputText value="#{subscriptionController.recipient.dob}"
-                             disabled="true" />
+                <h:inputText value="#{subscriptionController.recipient.dob}" disabled="true" />
 
                 <h:outputLabel value="Email:" />
-                <h:inputText value="#{subscriptionController.recipient.email}"
-                             disabled="true" />
+                <h:inputText value="#{subscriptionController.recipient.email}" disabled="true" />
 
                 <h:outputLabel value="Mobile:" />
-                <h:inputText value="#{subscriptionController.recipient.mobile}"
-                             disabled="true" />
+                <h:inputText value="#{subscriptionController.recipient.mobile}" disabled="true" />
             </h:panelGrid>
 
-            <!-- ========== Form Action Buttons ========== -->
+            <!-- Form Action Buttons -->
             <div class="button-row">
                 <h:commandButton value="Subscribe Now"
-                                 action="#{subscriptionController.saveSubscription}"
-                                 styleClass="button-blue" />
+                               action="#{subscriptionController.saveSubscription}"
+                               styleClass="button-blue" />
 
                 <h:commandButton value="Cancel"
-                                 onclick="showCancelPopup(); return false;"
-                                 styleClass="button-blue" />
+                               onclick="return showCancelPopup();"
+                               styleClass="button-blue" />
+
+                <h:commandButton value="Reset"
+                               type="reset"
+                               styleClass="button-blue" />
             </div>
         </h:form>
 
-        <!-- ========== Cancel Confirmation Popup ========== -->
+        <!-- Cancel Confirmation Popup -->
         <div id="popupOverlay" class="popup-overlay">
             <div class="popup-box">
                 <h3>Are you sure you want to go back?</h3>

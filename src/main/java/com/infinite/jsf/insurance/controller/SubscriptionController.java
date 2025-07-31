@@ -60,7 +60,24 @@ public class SubscriptionController implements Serializable {
     private InsuranceCoverageOption insuranceCoverageOption;
     private List<InsuranceCoverageOption> coverageOptions;
     private String selectedCoverageId;
-    
+    private String searchSubscriptionId;
+    private boolean searchPerformed = false;
+    public String getSearchSubscriptionId() {
+        return searchSubscriptionId;
+    }
+
+    public void setSearchSubscriptionId(String searchSubscriptionId) {
+        this.searchSubscriptionId = searchSubscriptionId;
+    }
+
+    public boolean isSearchPerformed() {
+        return searchPerformed;
+    }
+
+    public void setSearchPerformed(boolean searchPerformed) {
+        this.searchPerformed = searchPerformed;
+    }
+
 
     // === Sorting Support ===
     private String sortBy = "subscriptionId";
@@ -85,11 +102,9 @@ public class SubscriptionController implements Serializable {
     }
 
     public List<Subscription> getSubscriptionList() {
-        if (subscriptionList == null) {
-            subscriptionList = subscriptionDao.getAllSubscriptionsSorted(sortBy, ascending);
-        }
-        return subscriptionList;
+        return subscriptionList; // do not fetch all unless searched
     }
+
 
     public void setSubscriptionList(List<Subscription> subscriptionList) {
         this.subscriptionList = subscriptionList;
@@ -522,5 +537,36 @@ public void fetchFamilyMemberDetails(SubscribedMember member) {
     }
 }
 
+public void searchBySubscriptionId() {
+    FacesContext context = FacesContext.getCurrentInstance();
+
+    if (searchSubscriptionId == null || searchSubscriptionId.trim().isEmpty()) {
+        context.addMessage(null,
+            new FacesMessage(FacesMessage.SEVERITY_WARN, " Please enter a Subscription ID before searching.", searchSubscriptionId));
+        return;
+    }
+
+    Subscription sub = subscriptionDao.getSubscriptionById(searchSubscriptionId.trim());
+
+    if (sub != null) {
+        subscriptionList = new ArrayList<Subscription>();
+        subscriptionList.add(sub);
+    } else {
+        subscriptionList = new ArrayList<Subscription>();
+        context.addMessage(null,
+            new FacesMessage(FacesMessage.SEVERITY_INFO, " No subscription found with ID: " + searchSubscriptionId, searchSubscriptionId));
+    }
+
+    searchPerformed = true;
+}
+public String resetSearch() {
+    this.searchSubscriptionId = null;
+    this.subscriptionList = null;
+    this.searchPerformed = false;
+    return null; // stay on the same page
+}
+
 
 }
+
+

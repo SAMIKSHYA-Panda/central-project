@@ -13,51 +13,66 @@ import com.infinite.jsf.insurance.dao.SubscribedMemberDao;
 import com.infinite.jsf.insurance.model.SubscribedMember;
 import com.infinite.jsf.insurance.model.Subscription;
 import com.infinite.jsf.util.SessionHelper;
-
+/**
+ * Implementation of the SubscribedMemberDao interface.
+ * Handles database operations related to SubscribedMember entities.
+ */
 public class SubscribedMemberDaoImpl implements SubscribedMemberDao {
-
+	 /**
+     * Searches for subscribed members by either:
+     * - Subscription ID, or
+     * - Recipient H-ID and Date of Birth (DOB).
+     *
+     * If both criteria are provided, results matching either will be returned.
+     *
+     * subscriptionId The subscription ID to search by (optional).
+     * hId The recipient's health ID to search by (optional).
+     * dob The recipient's date of birth to search by (optional).
+     * @return A list of matching SubscribedMember objects.
+     */
 	public List<SubscribedMember> searchBySubscriptionIdOrHidAndDob(String subscriptionId, String hId, Date dob) {
-	    List<SubscribedMember> resultList = new ArrayList<>();
-	    Session session = null;
+		 Session session = SessionHelper.getSessionFactory().openSession();
+		    Transaction tx = null;
+		    List<SubscribedMember> results = new ArrayList<>();
 
-	    try {
-	        session = SessionHelper.getSessionFactory().openSession();
+		    try {
+		        tx = session.beginTransaction();
 
-	        StringBuilder hql = new StringBuilder("FROM SubscribedMember sm WHERE 1=1");
+		        String hql = "FROM SubscribedMember sm WHERE ";
+		        boolean hasSubscriptionId = subscriptionId != null && !subscriptionId.trim().isEmpty();
+		        boolean hasHidAndDob = hId != null && !hId.trim().isEmpty() && dob != null;
 
-	        if (subscriptionId != null && !subscriptionId.trim().isEmpty()) {
-	            hql.append(" AND sm.subscriptionId = :subId");  // 👈 NOTE: changed from sm.subscription.subscriptionId
-	        }
-	        if (hId != null && !hId.trim().isEmpty()) {
-	            hql.append(" AND sm.hId = :hId"); // 👈 Changed to direct column
-	        }
-	        if (dob != null) {
-	            hql.append(" AND sm.dob = :dob");
-	        }
+		        if (hasSubscriptionId && hasHidAndDob) {
+		            hql += "\"(sm.subscription.subscriptionId = :subscriptionId) OR (sm.hId = :hId AND sm.dob = :dob)";
+		        } else if (hasSubscriptionId) {
+		            hql += "sm.subscription.subscriptionId = :subscriptionId";
+		        } else if (hasHidAndDob) {
+		            hql += "sm.hId = :hId AND sm.dob = :dob";
+		        } else {
+		            return results;
+		        }
 
-	        System.out.println("🔍 Final HQL: " + hql.toString());
+		        Query query = session.createQuery(hql);
 
-	        Query query = session.createQuery(hql.toString());
+		        if (hasSubscriptionId) {
+		            query.setParameter("subscriptionId", subscriptionId);
+		        }
+		        if (hasHidAndDob) {
+		            query.setParameter("hId", hId);
+		            query.setParameter("dob", dob);
+		        }
 
-	        if (subscriptionId != null && !subscriptionId.trim().isEmpty()) {
-	            query.setParameter("subId", subscriptionId);
-	        }
-	        if (hId != null && !hId.trim().isEmpty()) {
-	            query.setParameter("hId", hId);
-	        }
-	        if (dob != null) {
-	            query.setParameter("dob", dob);
-	        }
+		        results = query.list();
+		        tx.commit();
 
-	        resultList = query.list();
-	        System.out.println("✅ Result count: " + resultList.size());
+		        System.out.println(" Found results: " + results.size());
+		    } catch (Exception e) {
+		        if (tx != null) tx.rollback();
+		        e.printStackTrace();
+		    } finally {
+		        session.close();
+		    }
 
-	    } catch (Exception e) {
-	        e.printStackTrace();
-	    } finally {
-	        if (session != null) session.close();
-	    }
-
-	    return resultList;
+		    return results;
+		}
 	}
-}

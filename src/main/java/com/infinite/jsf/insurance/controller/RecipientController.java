@@ -28,7 +28,7 @@ public class RecipientController implements Serializable {
         try {
             tx = session.beginTransaction();
 
-            // Generate custom hId
+            // Generate custom hId.........
             String newId = RecipientIdGenerator.getNextRecipientId(session);
             recipient.sethId(newId);
 
@@ -36,11 +36,11 @@ public class RecipientController implements Serializable {
             tx.commit();
 
             System.out.println(" Recipient saved: " + newId);
-            return "success";  // Ensure navigation rule for 'success' exists in faces-config
+            return "success";  // Ensure navigation rule for 'success' present  in faces-config.......
         } catch (Exception e) {
             if (tx != null) tx.rollback();
             e.printStackTrace();
-            return "error";  // Navigation to error page
+            return "error";  // Navigation to error page........
         } finally {
             session.close();
         }

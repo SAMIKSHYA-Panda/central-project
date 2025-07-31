@@ -10,6 +10,27 @@
             font-family: Arial;
             background-color: #f9f9f9;
             padding: 30px;
+            margin: 0;
+        }
+
+        .center-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .search-card {
+            background-color: white;
+            padding: 25px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 420px;
+        }
+
+        .search-card h2 {
+            margin-top: 0;
+            text-align: center;
         }
 
         table {
@@ -33,7 +54,6 @@
             font-weight: bold;
         }
 
-        /* Card-style button copied from previous page */
         .card-button {
             background-color: #2563eb;
             color: white;
@@ -49,6 +69,27 @@
         .card-button:hover {
             background-color: #1d4ed8;
         }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .button-group {
+            text-align: center;
+        }
     </style>
 </head>
 <body>
@@ -56,12 +97,26 @@
 <f:view>
     <h:form>
 
-        <h2>All Subscriptions</h2>
-        <hr/>
+        <!-- Search Section -->
+        <div class="center-container">
+            <div class="search-card">
+                <h2>Search Subscription</h2>
+                <h:messages globalOnly="true" style="color:red;" />
+                <div class="form-group">
+                    <label for="searchId">Enter Subscription ID:</label>
+                    <h:inputText id="searchId" value="#{subscriptionController.searchSubscriptionId}" />
+                </div>
+                <div class="button-group">
+                    <h:commandButton value="Search" action="#{subscriptionController.searchBySubscriptionId}" styleClass="card-button" />
+                    <h:commandButton value="Reset" action="#{subscriptionController.resetSearch}" styleClass="card-button" />
+                </div>
+            </div>
+        </div>
 
-        <h:messages globalOnly="true" style="color:red;" />
+        <!-- Show results if search performed and result exists -->
+        <h:dataTable value="#{subscriptionController.subscriptionList}" var="sub" 
+                     rendered="#{subscriptionController.searchPerformed and not empty subscriptionController.subscriptionList}">
 
-        <h:dataTable value="#{subscriptionController.subscriptionList}" var="sub" rendered="#{not empty subscriptionController.subscriptionList}">
             <h:column>
                 <f:facet name="header"><h:outputText value="Subscription ID" styleClass="table-header" /></f:facet>
                 <h:outputText value="#{sub.subscriptionId}" />
@@ -118,8 +173,8 @@
             </h:column>
         </h:dataTable>
 
-        <!-- Display message if list is empty -->
-        <h:panelGroup rendered="#{empty subscriptionController.subscriptionList}">
+        <!-- Message when no subscriptions found -->
+        <h:panelGroup rendered="#{subscriptionController.searchPerformed and empty subscriptionController.subscriptionList}">
             <h:outputText value="No subscriptions found." style="color: gray; font-style: italic;" />
         </h:panelGroup>
 
