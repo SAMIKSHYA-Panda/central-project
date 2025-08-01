@@ -60,7 +60,7 @@ public class InsurancePlanController {
 	 */
 	public List<InsurancePlan> getPlanList() {
 	    if (planList == null) {
-	        planList = plandao.showAllPlans(); // This method is already implemented and working
+	        planList = plandao.showAllPlans(); //pulls data  using this method
 	    }
 	    return planList;
 	}

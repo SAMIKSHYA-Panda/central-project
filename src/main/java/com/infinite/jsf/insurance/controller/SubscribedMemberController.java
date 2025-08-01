@@ -19,35 +19,26 @@ import com.infinite.jsf.insurance.model.SubscribedMember;
  */
 public class SubscribedMemberController implements Serializable {
 
-    private static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;
 
     private String subscriptionId;
     private String hId;
-    private String dobString; // format: yyyy-MM-dd
+    private String dobString;
     private List<SubscribedMember> searchResults = new ArrayList<>();
 
     private SubscribedMemberDaoImpl subscribedMemberDao = new SubscribedMemberDaoImpl();
-    /**
-     * Searches for subscribed members using either the Subscription ID
-     * or a combination of HID (Health ID) and Date of Birth.
-     *
-     * Validates the input and shows appropriate error or warning messages.
-     * The search result is stored in the `searchResults` list.
-     *
-     * @return null to remain on the same page
-     */
+
     public String searchSubscribedMembers() {
         FacesContext context = FacesContext.getCurrentInstance();
         searchResults.clear();
 
-        // Validate input: Either subscriptionId or (hId + dob) required
         boolean isSubscriptionIdEmpty = (subscriptionId == null || subscriptionId.trim().isEmpty());
         boolean isHidEmpty = (hId == null || hId.trim().isEmpty());
         boolean isDobEmpty = (dobString == null || dobString.trim().isEmpty());
 
         if (isSubscriptionIdEmpty && (isHidEmpty || isDobEmpty)) {
             context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR,
-                    "Please enter either Subscription ID or both HID and Date of Birth.", null));
+                    MessagesConstants.ENTER_VALID_SEARCH, null));
             return null;
         }
 
@@ -61,54 +52,48 @@ public class SubscribedMemberController implements Serializable {
 
             if (searchResults == null || searchResults.isEmpty()) {
                 context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_WARN,
-                        "No subscribed members found for the given search criteria.", null));
+                        MessagesConstants.NO_MEMBERS_FOUND, null));
             }
 
         } catch (ParseException e) {
             context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR,
-                    "Invalid date format. Please use yyyy-MM-dd.", null));
+                    MessagesConstants.INVALID_DATE_FORMAT, null));
         } catch (Exception e) {
             e.printStackTrace();
             context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR,
-                    "An error occurred while searching. Please try again.", null));
+                    MessagesConstants.SEARCH_ERROR, null));
         }
 
-        return null; // stay on same page
+        return null;
     }
 
-    // Getters and Setters
-    /** Gets the Subscription ID used for search. */
+    // Getters and Setters...
+
     public String getSubscriptionId() {
-        return subscriptionId;
+      return subscriptionId;
     }
-    /** Sets the Subscription ID used for search. */
     public void setSubscriptionId(String subscriptionId) {
-        this.subscriptionId = subscriptionId;
+      this.subscriptionId = subscriptionId;
     }
-    /** Gets the HID (Health ID) used for search. */
-    public String gethId() {
-        return hId;
-    }
-    /** Sets the HID (Health ID) used for search. */
-    public void sethId(String hId) {
-        this.hId = hId;
-    }
-    /** Gets the Date of Birth as a String used for search. */
-    public String getDobString() {
-        return dobString;
-    }
-    /** Sets the Date of Birth as a String used for search. */
 
-    public void setDobString(String dobString) {
-        this.dobString = dobString;
+    public String gethId() { 
+      return hId;
     }
-    /** Gets the list of subscribed members returned by the search. */
+    public void sethId(String hId) {
+      this.hId = hId;
+    }
+
+    public String getDobString() {
+      return dobString;
+    }
+    public void setDobString(String dobString) {
+      this.dobString = dobString;
+    }
 
     public List<SubscribedMember> getSearchResults() {
-        return searchResults;
+      return searchResults;
     }
-    /** Sets the list of subscribed members. */
     public void setSearchResults(List<SubscribedMember> searchResults) {
-        this.searchResults = searchResults;
+      this.searchResults = searchResults;
     }
 }

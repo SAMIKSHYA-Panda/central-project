@@ -232,6 +232,10 @@
             <h:commandButton value="Reset"
                            type="reset"
                            styleClass="button-blue" />
+            <h:commandButton value="Back"
+                            action="ExploreInsurance2"
+                            immediate="true"
+                            styleClass="button-blue" />
         </div>
     </h:form>
 

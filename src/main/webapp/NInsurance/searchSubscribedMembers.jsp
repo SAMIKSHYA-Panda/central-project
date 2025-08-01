@@ -116,6 +116,12 @@
             text-align: center;
             color: #333;
         }
+        .message-container ul,
+        .message-container li {
+         list-style-type: none;
+         margin: 0;
+         padding: 0;
+        }
     </style>
 </head>
 <body>
@@ -126,7 +132,7 @@
     <div class="form-container">
         <h:form styleClass="form-box">
 
-            <h:messages globalOnly="true" styleClass="global-msg" />
+            <h:messages globalOnly="true" styleClass="global-msg message-container" layout="list" />
 
             <!-- Option 1: Search by Subscription ID -->
             <div class="form-group">

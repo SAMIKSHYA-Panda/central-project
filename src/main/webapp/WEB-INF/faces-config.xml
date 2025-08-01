@@ -380,5 +380,12 @@
         <to-view-id>/family-subscription.jsp</to-view-id>
     </navigation-case>
 </navigation-rule>
-
+    <!-- navigation -->
+<navigation-rule>
+    <from-view-id>/NInsurance/NPlanDetails.jsp</from-view-id>
+    <navigation-case>
+        <from-outcome>ExploreInsurance2</from-outcome>
+        <to-view-id>/NInsurance/ExploreInsurance2.jsp</to-view-id>
+    </navigation-case>
+</navigation-rule>
 </faces-config>

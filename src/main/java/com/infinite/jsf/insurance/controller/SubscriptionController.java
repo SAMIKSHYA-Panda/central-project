@@ -82,6 +82,49 @@ public class SubscriptionController implements Serializable {
     // === Sorting Support ===
     private String sortBy = "subscriptionId";
     private boolean ascending = true;
+	private String recipientNotFound;
+//=====pagination=========
+	private int currentPage = 1;
+	private int pageSize = 5; // You can change this
+	private int totalPages = 1;
+	public List<Subscription> getPaginatedSubscriptions() {
+	    if (subscriptionList == null) return new ArrayList<>();
+
+	    int fromIndex = (currentPage - 1) * pageSize;
+	    int toIndex = Math.min(fromIndex + pageSize, subscriptionList.size());
+
+	    if (fromIndex > subscriptionList.size()) {
+	        currentPage = 1;
+	        fromIndex = 0;
+	        toIndex = Math.min(pageSize, subscriptionList.size());
+	    }
+
+	    return subscriptionList.subList(fromIndex, toIndex);
+	}
+
+	public int getTotalPages() {
+	    if (subscriptionList == null || subscriptionList.isEmpty()) return 1;
+	    return (int) Math.ceil((double) subscriptionList.size() / pageSize);
+	}
+
+	public void nextPage() {
+	    if (currentPage < getTotalPages()) currentPage++;
+	}
+
+	public void previousPage() {
+	    if (currentPage > 1) currentPage--;
+	}
+
+	public void goToPage(int page) {
+	    if (page >= 1 && page <= getTotalPages()) currentPage = page;
+	}
+	public int getCurrentPage() {
+	    return currentPage;
+	}
+
+	public void setCurrentPage(int currentPage) {
+	    this.currentPage = currentPage;
+	}
 
     // ================== GETTERS & SETTERS ==================
 
@@ -209,18 +252,17 @@ public class SubscriptionController implements Serializable {
             Session session = SessionHelper.getSessionFactory().openSession();
             Recipient existing = (Recipient) session.get(Recipient.class, recipient.gethId());
             session.close();
-
             if (existing != null) {
                 this.recipient = existing;
             } else {
                 FacesContext.getCurrentInstance().addMessage(null,
-                    new FacesMessage(FacesMessage.SEVERITY_WARN, "Recipient not found!", null));
+                    new FacesMessage(FacesMessage.SEVERITY_WARN,MessagesConstants.RECIPIENT_NOT_FOUND,null));
                 this.recipient = new Recipient();
             }
         } catch (Exception e) {
             e.printStackTrace();
             FacesContext.getCurrentInstance().addMessage(null,
-                new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error fetching recipient!", null));
+                new FacesMessage(FacesMessage.SEVERITY_ERROR,"Error fetching recipient!", null));
         }
     }
     /**
@@ -232,7 +274,7 @@ public class SubscriptionController implements Serializable {
         try {
             if (selectedCoverageId == null || selectedCoverageId.trim().isEmpty()) {
                 FacesContext.getCurrentInstance().addMessage(null,
-                        new FacesMessage(FacesMessage.SEVERITY_ERROR, "Please select a coverage option.", null));
+                    new FacesMessage(FacesMessage.SEVERITY_ERROR, MessagesConstants.COVERAGE_NOT_SELECTED, null));
                 return null;
             }
 
@@ -242,7 +284,7 @@ public class SubscriptionController implements Serializable {
 
             if (existingRecipient == null) {
                 FacesContext.getCurrentInstance().addMessage(null,
-                        new FacesMessage(FacesMessage.SEVERITY_ERROR, "Recipient not found in system!", null));
+                    new FacesMessage(FacesMessage.SEVERITY_ERROR, MessagesConstants.RECIPIENT_NOT_FOUND, null));
                 return null;
             }
 
@@ -260,7 +302,7 @@ public class SubscriptionController implements Serializable {
             subscriptionDao.addSubscription(subscription);
 
             FacesContext.getCurrentInstance().addMessage(null,
-                    new FacesMessage("Subscription saved successfully!"));
+                new FacesMessage(MessagesConstants.SUBSCRIPTION_SAVED));
 
             subscription = new Subscription();
             recipient = new Recipient();
@@ -272,10 +314,11 @@ public class SubscriptionController implements Serializable {
         } catch (Exception e) {
             e.printStackTrace();
             FacesContext.getCurrentInstance().addMessage(null,
-                    new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error while saving subscription.", null));
+                new FacesMessage(FacesMessage.SEVERITY_ERROR, MessagesConstants.ERROR_SAVING_SUBSCRIPTION, null));
             return null;
         }
     }
+
 
     // ================== CRUD SUPPORT ==================
     /**
@@ -331,7 +374,7 @@ public class SubscriptionController implements Serializable {
         }
 
         subscriptionList = null;
-        return "SubscriptionList?faces-redirect=true";
+        return "renew_success?faces-redirect=true";
     }
     /**
      * Initializes a new subscription and recipient for fresh entry.
@@ -556,7 +599,7 @@ public void searchBySubscriptionId() {
         context.addMessage(null,
             new FacesMessage(FacesMessage.SEVERITY_INFO, " No subscription found with ID: " + searchSubscriptionId, searchSubscriptionId));
     }
-
+     currentPage = 1;
     searchPerformed = true;
 }
 public String resetSearch() {
@@ -568,5 +611,3 @@ public String resetSearch() {
 
 
 }
-
-

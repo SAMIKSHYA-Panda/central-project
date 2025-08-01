@@ -90,6 +90,12 @@
         .button-group {
             text-align: center;
         }
+        .message-container ul,
+        .message-container li {
+        list-style-type: none;
+        margin:0;
+        padding:0;
+        }
     </style>
 </head>
 <body>
@@ -101,7 +107,7 @@
         <div class="center-container">
             <div class="search-card">
                 <h2>Search Subscription</h2>
-                <h:messages globalOnly="true" style="color:red;" />
+                <h:messages globalOnly="true" style="color:red;" layout="list" styleClass="message-container" />
                 <div class="form-group">
                     <label for="searchId">Enter Subscription ID:</label>
                     <h:inputText id="searchId" value="#{subscriptionController.searchSubscriptionId}" />
@@ -165,11 +171,6 @@
             <h:column>
                 <f:facet name="header"><h:outputText value="Renew" styleClass="table-header" /></f:facet>
                 <h:commandButton value="Renew" action="#{subscriptionController.renewSubscription(sub.subscriptionId)}" styleClass="card-button" />
-            </h:column>
-
-            <h:column>
-                <f:facet name="header"><h:outputText value="Delete" styleClass="table-header" /></f:facet>
-                <h:commandButton value="Delete" action="#{subscriptionController.deleteSubscription(sub)}" styleClass="card-button" />
             </h:column>
         </h:dataTable>
 
