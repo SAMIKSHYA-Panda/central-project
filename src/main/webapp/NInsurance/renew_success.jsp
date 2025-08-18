@@ -64,7 +64,7 @@
 <body>
   <div class="box">
     <div class="success-message">
-     Your subscription has been renewed successfully! !
+     Your subscription has been renewed successfully !
     </div>
 
     <h:form>

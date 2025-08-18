@@ -28,10 +28,148 @@ public class SubscribedMemberController implements Serializable {
 
     private SubscribedMemberDaoImpl subscribedMemberDao = new SubscribedMemberDaoImpl();
 
+    //Pagination support.........
+    private int currentPage = 0;
+    private int pageSize = 5; 
+
+    public int getCurrentPage() {
+        return currentPage;
+    }
+
+    public int getPageSize() {
+        return pageSize;
+    }
+    public List<SubscribedMember> getPaginatedSearchResults() {
+        if (searchResults == null || searchResults.isEmpty()) {
+            return new ArrayList<>();
+        }
+
+        int fromIndex = currentPage * pageSize;
+        int toIndex = Math.min(fromIndex + pageSize, searchResults.size());
+
+        if (fromIndex > toIndex || fromIndex >= searchResults.size()) {
+            return new ArrayList<>();
+        }
+
+        return searchResults.subList(fromIndex, toIndex);
+    }
+    public void nextPage() {
+        if ((currentPage + 1) * pageSize < searchResults.size()) {
+            currentPage++;
+        }
+    }
+
+    public void prevPage() {
+        if (currentPage > 0) {
+            currentPage--;
+        }
+        
+    }
+    public int getTotalResults() {
+        return searchResults != null ? searchResults.size() : 0;
+    }
+    private void resetPagination() {
+    	currentPage =0;
+    }
+    public int getTotalpages() {
+    	if(pageSize == 0) return 1;
+    	return(getTotalResults() + pageSize -1)  / pageSize;
+    }
+    
+    //.....................
+    
+    private String sortField = "memberId"; // Default sort column
+    private boolean ascending = true;     // Default sort order (ascending)
+    public String getSortField() {
+        return sortField;
+    }
+    public void setSortField(String sortField) {
+        this.sortField = sortField;
+    }
+
+    public boolean isAscending() {
+        return ascending;
+    }
+    public void setAscending(boolean ascending) {
+        this.ascending = ascending;
+    }
+    public String sortBy1(String field) {
+        if (this.sortField.equals(field)) {
+            this.ascending = !this.ascending; // Toggle sort order
+        } else {
+            this.sortField = field;           // Set new sort field
+            this.ascending = true;
+        }
+        return searchSubscribedMembers();     // Rerun search
+    }
+    public String sortBy(String field) {
+        if (this.sortField.equals(field)) {
+            this.ascending = !this.ascending; // Toggle Sort Order
+        } else {
+            this.sortField = field;           //set new sort field
+            this.ascending = true;
+        }
+
+        if (searchResults != null && !searchResults.isEmpty()) {
+            sortSearchResults();
+        }
+
+        resetPagination(); //Reset to 1st page after sorting 
+        return null;
+    }
+
+    private void sortSearchResults() {
+        try {
+            java.util.Collections.sort(searchResults, new java.util.Comparator<SubscribedMember>() {
+                public int compare(SubscribedMember m1, SubscribedMember m2) {
+                    try {
+                        Object val1 = getFieldValue(m1, sortField);
+                        Object val2 = getFieldValue(m2, sortField);
+
+                        if (val1 == null && val2 == null) return 0;
+                        if (val1 == null) return ascending ? -1 : 1;
+                        if (val2 == null) return ascending ? 1 : -1;
+
+                        if (val1 instanceof Comparable && val2 instanceof Comparable) {
+                            return ascending ? ((Comparable) val1).compareTo(val2)
+                                             : ((Comparable) val2).compareTo(val1);
+                        }
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+                    return 0;
+                }
+            });
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private Object getFieldValue(SubscribedMember member, String fieldName) throws Exception {
+        java.lang.reflect.Method method = SubscribedMember.class.getMethod("get" + capitalize(fieldName));
+        return method.invoke(member);
+    }
+
+    private String capitalize(String str) {
+        return str.substring(0, 1).toUpperCase() + str.substring(1);
+    }
+
+    public int getTotalPages() {
+        if (searchResults == null || searchResults.isEmpty()) return 1;
+        return (int) Math.ceil((double) searchResults.size() / pageSize);
+    }
+    public String getSortArrow(String field) {
+        if (field.equals(sortField)) {
+            return ascending ? "↑" : "↓";
+        }
+        return "";
+    }
+
+    
     public String searchSubscribedMembers() {
         FacesContext context = FacesContext.getCurrentInstance();
         searchResults.clear();
-
+        resetPagination();
         boolean isSubscriptionIdEmpty = (subscriptionId == null || subscriptionId.trim().isEmpty());
         boolean isHidEmpty = (hId == null || hId.trim().isEmpty());
         boolean isDobEmpty = (dobString == null || dobString.trim().isEmpty());
@@ -95,5 +233,26 @@ public class SubscribedMemberController implements Serializable {
     }
     public void setSearchResults(List<SubscribedMember> searchResults) {
       this.searchResults = searchResults;
+    }
+ // sort ascending explicitly
+    public String sortByAsc(String field) {
+        this.sortField = field;
+        this.ascending = true;
+        if (searchResults != null && !searchResults.isEmpty()) {
+            sortSearchResults();
+        }
+        resetPagination();
+        return null; // stay on same page
+    }
+
+    // sort descending explicitly
+    public String sortByDesc(String field) {
+        this.sortField = field;
+        this.ascending = false;
+        if (searchResults != null && !searchResults.isEmpty()) {
+            sortSearchResults();
+        }
+        resetPagination();
+        return null;
     }
 }

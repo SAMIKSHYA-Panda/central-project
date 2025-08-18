@@ -5,8 +5,6 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
-import java.util.Set;
-
 import javax.faces.application.FacesMessage;
 import javax.faces.context.FacesContext;
 
@@ -62,6 +60,7 @@ public class SubscriptionController implements Serializable {
     private String selectedCoverageId;
     private String searchSubscriptionId;
     private boolean searchPerformed = false;
+    
     public String getSearchSubscriptionId() {
         return searchSubscriptionId;
     }
@@ -83,9 +82,9 @@ public class SubscriptionController implements Serializable {
     private String sortBy = "subscriptionId";
     private boolean ascending = true;
 	private String recipientNotFound;
-//=====pagination=========
+             //=====pagination=========
 	private int currentPage = 1;
-	private int pageSize = 5; // You can change this
+	private int pageSize = 5; 
 	private int totalPages = 1;
 	public List<Subscription> getPaginatedSubscriptions() {
 	    if (subscriptionList == null) return new ArrayList<>();
@@ -608,6 +607,11 @@ public String resetSearch() {
     this.searchPerformed = false;
     return null; // stay on the same page
 }
-
-
+public String resetForm() {
+    // clear coverage option
+    this.selectedCoverageId = null;
+    // reset recipient completely
+    this.recipient = new Recipient();
+    return null; // stay on same page
+}
 }

@@ -80,6 +80,7 @@ public class InsurancePlanController {
 	public void setSearchDob(String searchDob) { this.searchDob = searchDob; }
 
 	public List<InsurancePlan> getSearchResults() { return searchResults; }
+	
 	// === Search Functionality ===
 
 	/**

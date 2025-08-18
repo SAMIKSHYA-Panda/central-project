@@ -65,13 +65,13 @@ public class InsurancePlanDaoImpl implements InsurancePlanDao {
 
     @Override
     public List<InsurancePlan> showAllPlans() {
-        Session session = factory.openSession();
-        Transaction trans = session.beginTransaction();
-        Criteria criteria = session.createCriteria(InsurancePlan.class);
-        List<InsurancePlan> plans = criteria.list();
-        trans.commit();
-        session.close();
-        return plans;
+        Session session = factory.openSession();//open a session with the database
+        Transaction trans = session.beginTransaction();//begin a transaction to ensure atomicity and proper caching
+        Criteria criteria = session.createCriteria(InsurancePlan.class);//create a Criteria query for all InsurancePlan entities
+        List<InsurancePlan> plans = criteria.list();//execute the query, fetch results into a List
+        trans.commit();//commit the transaction (flushes SQL, releases DB locks)
+        session.close();//close the Session (releases JDBC connection & clears cache
+        return plans;//return the detached list of InsurancePlan objects
     }
 
     @Override

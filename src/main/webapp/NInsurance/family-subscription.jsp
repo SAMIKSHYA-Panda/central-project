@@ -230,8 +230,9 @@
                            onclick="return showCancelPopup();"
                            styleClass="button-blue" />
             <h:commandButton value="Reset"
-                           type="reset"
-                           styleClass="button-blue" />
+                             action="#{subscriptionController.resetForm}"
+                             immediate="true"
+                             styleClass="button-blue" />
             <h:commandButton value="Back"
                             action="ExploreInsurance2"
                             immediate="true"
@@ -242,7 +243,7 @@
     <!-- Cancel Confirmation Popup -->
     <div id="popupOverlay" class="popup-overlay">
         <div class="popup-box">
-            <h3>Are you sure you want to go back?</h3>
+            <h3>Are you sure you want to go back ?</h3>
             <div class="popup-buttons">
                 <button onclick="confirmCancel()">Yes</button>
                 <button onclick="hideCancelPopup()">No</button>

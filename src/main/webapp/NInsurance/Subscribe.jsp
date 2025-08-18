@@ -215,8 +215,10 @@
                                styleClass="button-blue" />
 
                 <h:commandButton value="Reset"
-                               type="reset"
-                               styleClass="button-blue" />
+                                 action="#{subscriptionController.resetForm}"
+                                 immediate="true"
+                                 styleClass="button-blue" />
+                                 
                  <h:commandButton value="Back"
                                action="ExploreInsurance2"
                                immediate="true"

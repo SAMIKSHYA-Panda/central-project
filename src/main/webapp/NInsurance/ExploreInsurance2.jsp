@@ -160,7 +160,7 @@
             </h:dataTable>
         </div> <!-- End of card-container -->
 
-        <!-- 🔍 Search Button Below Cards -->
+        <!--  Search Button Below Cards -->
         <div style="text-align: center; margin-top: 40px;">
             <h:commandLink value="🔍 Search Your Subscribed Plans"
                            action="searchSubscribedMembers?faces-redirect=true"

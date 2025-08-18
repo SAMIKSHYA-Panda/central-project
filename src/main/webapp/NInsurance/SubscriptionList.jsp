@@ -90,11 +90,35 @@
         .button-group {
             text-align: center;
         }
+
         .message-container ul,
         .message-container li {
-        list-style-type: none;
-        margin:0;
-        padding:0;
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .pagination {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .sort-icons {
+            display: inline-flex;
+            gap: 4px;
+            margin-left: 6px;
+        }
+        .sort-icon {
+            text-decoration: none;
+            font-weight: bold;
+            padding: 2px 4px;
+            cursor: pointer;
+            color: #fff;
+            background: #4b5563;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+        .sort-icon:hover {
+            background: #374151;
         }
     </style>
 </head>
@@ -119,8 +143,8 @@
             </div>
         </div>
 
-        <!-- Show results if search performed and result exists -->
-        <h:dataTable value="#{subscriptionController.subscriptionList}" var="sub" 
+        <!-- Show results if search performed -->
+        <h:dataTable value="#{subscriptionController.paginatedSubscriptions}" var="sub" 
                      rendered="#{subscriptionController.searchPerformed and not empty subscriptionController.subscriptionList}">
 
             <h:column>
@@ -173,6 +197,20 @@
                 <h:commandButton value="Renew" action="#{subscriptionController.renewSubscription(sub.subscriptionId)}" styleClass="card-button" />
             </h:column>
         </h:dataTable>
+
+        <!-- Pagination Controls -->
+        <h:panelGroup rendered="#{subscriptionController.searchPerformed and not empty subscriptionController.subscriptionList}">
+            <div class="pagination">
+                <h:commandButton value="« Prev" action="#{subscriptionController.previousPage}" 
+                                 disabled="#{subscriptionController.currentPage == 1}" styleClass="card-button" />
+
+                <h:outputText value=" Page #{subscriptionController.currentPage} of #{subscriptionController.totalPages} " 
+                              style="margin: 0 10px;" />
+
+                <h:commandButton value="Next »" action="#{subscriptionController.nextPage}" 
+                                 disabled="#{subscriptionController.currentPage == subscriptionController.totalPages}" styleClass="card-button" />
+            </div>
+        </h:panelGroup>
 
         <!-- Message when no subscriptions found -->
         <h:panelGroup rendered="#{subscriptionController.searchPerformed and empty subscriptionController.subscriptionList}">
