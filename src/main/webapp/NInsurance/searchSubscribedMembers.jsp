@@ -178,8 +178,32 @@
 
         <div class="button-row">  
             <h:commandButton value="Search" action="#{subscribedMemberController.searchSubscribedMembers}" styleClass="btn" />  
+<<<<<<< HEAD
             <h:commandButton value="Reset" action="#{subscribedMemberController.resetForm}" styleClass="btn" immediate="true"/>
 
+        </div>  
+    </h:form>  
+</div>  
+
+<h:panelGroup rendered="#{not empty subscribedMemberController.searchResults}">  
+    <h2>Search Results</h2>  
+
+    <h:form>  
+       <h:dataTable value="#{subscribedMemberController.searchResults}" var="member" styleClass="data-table">
+
+    <!-- Member ID -->
+    <h:column>
+        <f:facet name="header">
+            <h:panelGroup layout="block" style="display: flex; align-items: center; justify-content: center;">
+                <h:outputText value="Member ID" />
+                <h:panelGroup styleClass="sort-icons">
+                    <h:commandLink action="#{subscribedMemberController.sortByAsc('memberId')}"
+                                   rendered="#{!(subscribedMemberController.sortField eq 'memberId' and subscribedMemberController.ascending)}"
+                                   styleClass="sort-icon">▲</h:commandLink>
+                    <h:commandLink action="#{subscribedMemberController.sortByDesc('memberId')}"
+                                   rendered="#{!(subscribedMemberController.sortField eq 'memberId' and not subscribedMemberController.ascending)}"
+=======
+            <h:commandButton value="Reset" type="reset" styleClass="btn" />  
         </div>  
     </h:form>  
 </div>  
@@ -219,10 +243,27 @@
                                    styleClass="sort-icon">▲</h:commandLink>
                     <h:commandLink action="#{subscribedMemberController.sortByDesc('fullName')}"
                                    rendered="#{!(subscribedMemberController.sortField eq 'fullName' and not subscribedMemberController.ascending)}"
+>>>>>>> 1774a071ac447fa447865c293a1357bef0ad6a76
                                    styleClass="sort-icon">▼</h:commandLink>
                 </h:panelGroup>
             </h:panelGroup>
         </f:facet>
+<<<<<<< HEAD
+        <h:outputText value="#{member.memberId}" />
+    </h:column>
+
+    <!-- Full Name -->
+    <h:column>
+        <f:facet name="header">
+            <h:panelGroup layout="block" style="display: flex; align-items: center; justify-content: center;">
+                <h:outputText value="Full Name" />
+                <h:panelGroup styleClass="sort-icons">
+                    <h:commandLink action="#{subscribedMemberController.sortByAsc('fullName')}"
+                                   rendered="#{!(subscribedMemberController.sortField eq 'fullName' and subscribedMemberController.ascending)}"
+                                   styleClass="sort-icon">▲</h:commandLink>
+                    <h:commandLink action="#{subscribedMemberController.sortByDesc('fullName')}"
+                                   rendered="#{!(subscribedMemberController.sortField eq 'fullName' and not subscribedMemberController.ascending)}"
+=======
         <h:outputText value="#{member.fullName}" />
     </h:column>
 
@@ -237,10 +278,27 @@
                                    styleClass="sort-icon">▲</h:commandLink>
                     <h:commandLink action="#{subscribedMemberController.sortByDesc('dob')}"
                                    rendered="#{!(subscribedMemberController.sortField eq 'dob' and not subscribedMemberController.ascending)}"
+>>>>>>> 1774a071ac447fa447865c293a1357bef0ad6a76
                                    styleClass="sort-icon">▼</h:commandLink>
                 </h:panelGroup>
             </h:panelGroup>
         </f:facet>
+<<<<<<< HEAD
+        <h:outputText value="#{member.fullName}" />
+    </h:column>
+
+    <!-- Date of Birth -->
+    <h:column>
+        <f:facet name="header">
+            <h:panelGroup layout="block" style="display: flex; align-items: center; justify-content: center;">
+                <h:outputText value="Date of Birth" />
+                <h:panelGroup styleClass="sort-icons">
+                    <h:commandLink action="#{subscribedMemberController.sortByAsc('dob')}"
+                                   rendered="#{!(subscribedMemberController.sortField eq 'dob' and subscribedMemberController.ascending)}"
+                                   styleClass="sort-icon">▲</h:commandLink>
+                    <h:commandLink action="#{subscribedMemberController.sortByDesc('dob')}"
+                                   rendered="#{!(subscribedMemberController.sortField eq 'dob' and not subscribedMemberController.ascending)}"
+=======
         <h:outputText value="#{member.dob}">
             <f:convertDateTime pattern="dd-MM-yyyy" />
         </h:outputText>
@@ -257,10 +315,49 @@
                                    styleClass="sort-icon">▲</h:commandLink>
                     <h:commandLink action="#{subscribedMemberController.sortByDesc('gender')}"
                                    rendered="#{!(subscribedMemberController.sortField eq 'gender' and not subscribedMemberController.ascending)}"
+>>>>>>> 1774a071ac447fa447865c293a1357bef0ad6a76
                                    styleClass="sort-icon">▼</h:commandLink>
                 </h:panelGroup>
             </h:panelGroup>
         </f:facet>
+<<<<<<< HEAD
+        <h:outputText value="#{member.dob}">
+            <f:convertDateTime pattern="dd-MM-yyyy" />
+        </h:outputText>
+    </h:column>
+
+    <!-- Gender -->
+    <h:column>
+        <f:facet name="header">
+            <h:panelGroup layout="block" style="display: flex; align-items: center; justify-content: center;">
+                <h:outputText value="Gender" />
+                <h:panelGroup styleClass="sort-icons">
+                    <h:commandLink action="#{subscribedMemberController.sortByAsc('gender')}"
+                                   rendered="#{!(subscribedMemberController.sortField eq 'gender' and subscribedMemberController.ascending)}"
+                                   styleClass="sort-icon">▲</h:commandLink>
+                    <h:commandLink action="#{subscribedMemberController.sortByDesc('gender')}"
+                                   rendered="#{!(subscribedMemberController.sortField eq 'gender' and not subscribedMemberController.ascending)}"
+=======
+        <h:outputText value="#{member.gender}" />
+    </h:column>
+
+    <!-- Relation with Proposer -->
+    <h:column>
+        <f:facet name="header">
+            <h:panelGroup layout="block" style="display: flex; align-items: center; justify-content: center;">
+                <h:outputText value="Relation with Proposer" />
+                <h:panelGroup styleClass="sort-icons">
+                    <h:commandLink action="#{subscribedMemberController.sortByAsc('relationWithProposer')}"
+                                   rendered="#{!(subscribedMemberController.sortField eq 'relationWithProposer' and subscribedMemberController.ascending)}"
+                                   styleClass="sort-icon">▲</h:commandLink>
+                    <h:commandLink action="#{subscribedMemberController.sortByDesc('relationWithProposer')}"
+                                   rendered="#{!(subscribedMemberController.sortField eq 'relationWithProposer' and not subscribedMemberController.ascending)}"
+>>>>>>> 1774a071ac447fa447865c293a1357bef0ad6a76
+                                   styleClass="sort-icon">▼</h:commandLink>
+                </h:panelGroup>
+            </h:panelGroup>
+        </f:facet>
+<<<<<<< HEAD
         <h:outputText value="#{member.gender}" />
     </h:column>
 
@@ -289,6 +386,18 @@
             <h:commandButton value="Previous" action="#{subscribedMemberController.prevPage}"  
                              disabled="#{subscribedMemberController.currentPage == 0}" styleClass="btn" />  
 
+=======
+        <h:outputText value="#{member.relationWithProposer}" />
+    </h:column>
+
+</h:dataTable>
+
+        <!-- Pagination Controls -->  
+        <div class="pagination-controls">  
+            <h:commandButton value="Previous" action="#{subscribedMemberController.prevPage}"  
+                             disabled="#{subscribedMemberController.currentPage == 0}" styleClass="btn" />  
+
+>>>>>>> 1774a071ac447fa447865c293a1357bef0ad6a76
             <h:outputText value="Page #{subscribedMemberController.currentPage + 1} of #{subscribedMemberController.totalPages}" />  
 
             <h:commandButton value="Next" action="#{subscribedMemberController.nextPage}"  

@@ -393,6 +393,7 @@
     <managed-bean-class>com.infinite.jsf.insurance.controller.LoginController</managed-bean-class>
     <managed-bean-scope>session</managed-bean-scope>
 </managed-bean>
+<<<<<<< HEAD
 <navigation-rule>
     <from-view-id>/SearchSubscribedMembers.jsp</from-view-id>
     <navigation-case>
@@ -401,4 +402,6 @@
         <redirect/>
     </navigation-case>
 </navigation-rule>
+=======
+>>>>>>> 1774a071ac447fa447865c293a1357bef0ad6a76
 </faces-config>

@@ -102,6 +102,11 @@ public class InsurancePlanController {
 		return searchResults;
 	}
 
+<<<<<<< HEAD
+=======
+	public List<InsurancePlan> getSearchResults() { return searchResults; }
+	
+>>>>>>> 1774a071ac447fa447865c293a1357bef0ad6a76
 	// === Search Functionality ===
 
 	/**

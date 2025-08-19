@@ -255,6 +255,7 @@ public class SubscribedMemberController implements Serializable {
         resetPagination();
         return null;
     }
+<<<<<<< HEAD
     public String resetForm() {
         this.subscriptionId = null;
         this.hId = null;
@@ -272,4 +273,6 @@ public class SubscribedMemberController implements Serializable {
         return "searchSubscribedMembers?faces-redirect=true";
     }
     
+=======
+>>>>>>> 1774a071ac447fa447865c293a1357bef0ad6a76
 }
