@@ -15,6 +15,7 @@ public interface RecipientDao {
     List<Recipient> findAllRecipients();
     void saveRecipient(Recipient recipient);
     Recipient getRecipientById(String hId);
+    Recipient validateLogin(String username, String password);
 
   
 }

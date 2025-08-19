@@ -8,7 +8,7 @@ public class CoverageTest {
 		
 		InsuranceCoverageOptionController controller= new InsuranceCoverageOptionController();
 		
-		controller.findAllcoverageOption().forEach(System.out::println);
+		controller.findAllCoverageOptions().forEach(System.out::println);
 		
 		
 	}

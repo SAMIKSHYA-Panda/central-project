@@ -43,17 +43,18 @@
         }
 
         .back-button {
-            background-color: #dc2626 !important; /* Red */
-            color: white !important;
-            padding: 12px 24px;
+            background-color: #007bff; /* Red */
+            color: white;
             border: none;
+            padding: 12px 24px;
             border-radius: 8px;
             font-size: 16px;
             cursor: pointer;
+            min-width: 140px;
         }
 
         .back-button:hover {
-            background-color: #b91c1c !important;
+            background-color: #007bff;
         }
 
         .top-buttons {

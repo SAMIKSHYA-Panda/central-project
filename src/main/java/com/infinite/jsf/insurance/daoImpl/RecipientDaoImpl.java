@@ -150,4 +150,20 @@ public class RecipientDaoImpl implements RecipientDao {
 	            if (session != null) session.close();
 	        }
 	    }
+
+	@Override
+	public Recipient validateLogin(String username, String password) {
+		Session session = SessionHelper.getSessionFactory().openSession();
+        try {
+            Query query = session.createQuery(
+                "FROM Recipient WHERE userName = :uname AND password = :pwd AND status = 'ACTIVE'"
+            );
+            query.setParameter("uname", username);
+            query.setParameter("pwd", password);
+
+            return (Recipient) query.uniqueResult();
+        } finally {
+            session.close();
+        }
+	}
 	}

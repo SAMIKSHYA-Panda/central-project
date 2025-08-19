@@ -139,6 +139,9 @@
                         <h:outputText value="Type: #{plan.planType}"
                                       styleClass="card-detail" />
                         <br />
+                        <h:outputText value="Description: #{plan.description}" 
+                                      styleClass="card-detail" />
+                        <br />
 
                         <h:commandButton value="View Details"
                                          action="#{insurancePlanController.searchPlanById(plan.planId)}"
@@ -160,7 +163,7 @@
             </h:dataTable>
         </div> <!-- End of card-container -->
 
-        <!-- 🔍 Search Button Below Cards -->
+        <!--  Search Button Below Cards -->
         <div style="text-align: center; margin-top: 40px;">
             <h:commandLink value="🔍 Search Your Subscribed Plans"
                            action="searchSubscribedMembers?faces-redirect=true"

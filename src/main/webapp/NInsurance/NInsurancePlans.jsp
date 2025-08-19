@@ -9,7 +9,7 @@
     <style>
         table {
             margin: 2rem auto;
-            width: 90%;
+            width: 90%;"src/main/webapp/NInsurance/NInsurancePlans.jsp"
             border-collapse: collapse;
         }
         th, td {
