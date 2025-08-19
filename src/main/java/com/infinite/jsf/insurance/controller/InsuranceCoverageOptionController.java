@@ -122,10 +122,10 @@ public class InsuranceCoverageOptionController implements Serializable {
         }
  
         // Status
-        if (option.getStatus() == null || option.getStatus().trim().isEmpty()) {
-            context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, "Status is required.", null));
-            isValid = false;
-        }
+//        if (option.getStatus() == null || option.getStatus())) {
+//            context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, "Status is required.", null));
+//            isValid = false;
+//        }
  
         return isValid;
     }

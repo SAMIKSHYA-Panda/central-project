@@ -388,4 +388,17 @@
         <to-view-id>/NInsurance/ExploreInsurance2.jsp</to-view-id>
     </navigation-case>
 </navigation-rule>
+<managed-bean>
+    <managed-bean-name>loginController</managed-bean-name>
+    <managed-bean-class>com.infinite.jsf.insurance.controller.LoginController</managed-bean-class>
+    <managed-bean-scope>session</managed-bean-scope>
+</managed-bean>
+<navigation-rule>
+    <from-view-id>/SearchSubscribedMembers.jsp</from-view-id>
+    <navigation-case>
+        <from-outcome>search-subscribed-members</from-outcome>
+        <to-view-id>/SearchSubscribedMembers.jsp</to-view-id>
+        <redirect/>
+    </navigation-case>
+</navigation-rule>
 </faces-config>
